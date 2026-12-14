@@ -617,7 +617,7 @@ window.SLIDE_HOOKS = window.SLIDE_HOOKS || {};
       cancelAnimationFrame(raf);
       if (s < 1) { set(el, 0); el._t = 0; return; }
       if (el._t >= 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) { set(el, 1); el._t = 1; return; }
-      const t0 = performance.now(), from = el._t || 0, D = (el.dataset.mode === 'fit' ? 3500 : 7000) * (1 - from);
+      const t0 = performance.now(), from = el._t || 0, D = (el.dataset.mode === 'fit' ? 3500 : 2000) * (1 - from);
       const tick = now => { const k = Math.min(1, (now - t0) / D), t = from + (1 - from) * (k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2);
         el._t = t; set(el, t); if (k < 1) raf = requestAnimationFrame(tick); };
       raf = requestAnimationFrame(tick);
